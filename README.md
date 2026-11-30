@@ -1,9 +1,21 @@
 # Trash Pandaz Website
 
-Website for Trash Pandaz roll-off dumpster rentals, Grantsville, UT.
+Roll-off dumpster rental site for Trash Pandaz, Grantsville, UT. Static HTML, so it deploys anywhere (Vercel, Netlify, GitHub Pages) with no build step.
 
-- `index.html` – single file with the logo built in (open it directly in a browser)
-- `index-hosted.html` + `logo.webp` – version for a web host (rename to `index.html` when deploying)
+## Editing
+Everything the business may change is in the `CONFIG` block near the bottom of `index.html`:
 
-## Before launch
-Replace the placeholder phone number, email, hours and prices, and set `FORM_ENDPOINT` (e.g. a Formspree URL) so booking requests go straight to email.
+| Setting | What it does |
+|---|---|
+| `phone`, `email` | Contact info shown across the site |
+| `sizes` | Dumpster sizes, prices, tons included, uses (**prices are samples**) |
+| `includedDays`, `extraDay` | Rental length included and the per-day charge after that |
+| `towns` | Service towns and delivery fee for each (`null` = quote by phone) |
+| `formEndpoint` | Formspree URL so booking requests arrive by email |
+| `background`, `heroBackground` | Background GIF or video (see below) |
+
+## Background GIFs / videos
+1. Put the file in `assets/bg/` (e.g. `assets/bg/hero.mp4`).
+2. Set `heroBackground: 'assets/bg/hero.mp4'` (top section) or `background:` (whole page).
+
+MP4/WebM is recommended over GIF: same look at a fraction of the file size. Keep files under ~5 MB.
