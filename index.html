@@ -309,6 +309,7 @@ footer{margin-top:96px;padding:0 16px 24px}
 
 .anime .reveal{transition:none}
 .w{display:inline-block;will-change:transform}
+.arr{display:inline-block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -962,7 +963,7 @@ if(!reduce && !window.__revealStarted){
 
   /* ---- interactions ---- */
   const pop = t => animate(t, { scale:[{to:1.14, duration:120, ease:'outQuad'}, {to:1, duration:600, ease:'outElastic(1, .5)'}] });
-  $('#quote').addEventListener('click', e => { const b = e.target.closest('#qSize button'); if(b){ pop(b); pop('#qAmt'); } });
+  $('#quote').addEventListener('click', e => { const b = e.target.closest('#qSize button'); if(b) pop('#qAmt'); });
   $$('#qTown, #qDays').forEach(s => s.addEventListener('change', () => pop('#qAmt')));
   $('#bookForm').addEventListener('change', e => { if(e.target.name === 'size') pop(e.target.nextElementSibling); });
 
@@ -1019,6 +1020,32 @@ if(!reduce && !window.__revealStarted){
       btn.addEventListener('pointerleave', () => { a.x(0); a.y(0); });
     });
   }
+}
+/* ---- button clicks: elastic spring (inOutElastic) ---- */
+if(!reduce){
+  const ELASTIC = 'inOutElastic(1,0.3)';
+  // wrap "→" arrows so they can turn on click
+  document.querySelectorAll('.btn').forEach(b => [...b.childNodes].forEach(n => {
+    if(n.nodeType === 3 && n.textContent.includes('→')){
+      const [before, after] = n.textContent.split('→');
+      const arr = document.createElement('span'); arr.className = 'arr'; arr.textContent = '→';
+      n.replaceWith(before, arr, after);
+    }
+  }));
+  const SEL = '.btn, .add, .chip, .chips button, .seg button, .tabs button, .gtabs button, .method button, .opt, .icon-btn, .bag-btn, .burger, .qty button';
+  document.addEventListener('click', e => {
+    const el = e.target.closest(SEL); if(!el) return;
+    if(el.matches('.icon-btn, .burger')){
+      animate(el.querySelector('svg') || el, { rotate:{from:0, to:90}, duration:1000, ease:ELASTIC });
+      return;
+    }
+    animate(el, {
+      rotate:[{to:-3, duration:140, ease:'outQuad'}, {to:0, duration:1000, ease:ELASTIC}],
+      scale:[{to:.93, duration:120, ease:'outQuad'}, {to:1, duration:1000, ease:ELASTIC}],
+    });
+    const arr = el.querySelector('.arr');
+    if(arr) animate(arr, { rotate:[{to:90, duration:1000, ease:ELASTIC}, {to:0, duration:600, delay:500, ease:'outQuad'}] });
+  });
 }
 </script>
 </body>
