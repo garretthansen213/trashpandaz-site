@@ -6,7 +6,7 @@
 <title>Trash Pandaz | Dumpster Rentals in Grantsville, UT</title>
 <meta name="description" content="Roll-off dumpster rentals in Grantsville, Tooele County and the west Salt Lake Valley. Instant estimates, fast delivery, easy online booking.">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="icon" href="assets/logo.webp">
+<link rel="icon" href="assets/logo-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px;pointer-
 .nav{pointer-events:auto;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 10px 0 12px;border-radius:999px;transition:background .3s}
 header.scrolled .nav{background:linear-gradient(145deg,rgba(20,20,20,.55),rgba(20,20,20,.35))}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:44px;height:44px;border-radius:50%}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 2px var(--orange),0 4px 14px rgba(0,0,0,.4)}
 .brand span{font-family:"Lilita One";font-size:1.5rem}
 .brand span b{color:var(--orange);font-weight:400}
 .links{display:flex;gap:6px;align-items:center;font-weight:600;font-size:.93rem}
@@ -94,7 +94,11 @@ header.scrolled .nav{background:linear-gradient(145deg,rgba(20,20,20,.55),rgba(2
 /* quick quote */
 .quote{padding:28px}
 .quote-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.quote-head img{width:58px;height:58px;border-radius:50%;animation:bob 4s ease-in-out infinite}
+.quote-head img{width:58px;height:58px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 2px var(--orange),0 6px 18px rgba(0,0,0,.4);animation:bob 4s ease-in-out infinite}
+.foot-logo img{width:190px;height:auto;margin-bottom:14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.cta-logo{width:150px;height:auto;flex:none;filter:drop-shadow(0 12px 28px rgba(0,0,0,.5));animation:bob 5s ease-in-out infinite}
+.cta-left{display:flex;align-items:center;gap:26px}
+@media (max-width:720px){.cta-left{flex-direction:column;align-items:flex-start;gap:14px}.cta-logo{width:120px}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 .quote-head h3{font-size:1.7rem}
 .quote-head small{color:var(--gray);display:block;font-size:.85rem}
@@ -327,7 +331,7 @@ footer{margin-top:96px;padding:0 16px 24px}
 
 <header id="hdr">
   <div class="nav glass">
-    <a href="#top" class="brand"><img src="assets/logo.webp" alt="Trash Pandaz logo"><span>Trash<b>Pandaz</b></span></a>
+    <a href="#top" class="brand"><img src="assets/logo-icon.webp" alt="Trash Pandaz logo"><span>Trash<b>Pandaz</b></span></a>
     <nav class="links" id="links">
       <a href="#sizes">Sizes</a>
       <a href="#how">How It Works</a>
@@ -362,7 +366,7 @@ footer{margin-top:96px;padding:0 16px 24px}
 
       <div class="glass quote reveal" id="quote">
         <div class="quote-head">
-          <img src="assets/logo.webp" alt="">
+          <img src="assets/logo-icon.webp" alt="">
           <div><h3>Instant Estimate</h3><small>Pick a size and see your price in seconds.</small></div>
         </div>
         <div class="seg" id="qSize"></div>
@@ -614,7 +618,7 @@ footer{margin-top:96px;padding:0 16px 24px}
   <section style="padding-bottom:0">
     <div class="wrap">
       <div class="glass cta reveal">
-        <div><h2>Got Junk? We’ve Got Dumpsters.</h2><p>Fast, friendly, local service from Grantsville’s favorite raccoons.</p></div>
+        <div class="cta-left"><img class="cta-logo" src="assets/logo.webp" alt="TrashPandaz.com raccoon mascot"><div><h2>Got Junk? We’ve Got Dumpsters.</h2><p>Fast, friendly, local service from Grantsville’s favorite raccoons.</p></div></div>
         <a href="#book" class="btn btn-primary">Book Yours Today →</a>
       </div>
     </div>
@@ -625,7 +629,7 @@ footer{margin-top:96px;padding:0 16px 24px}
   <div class="glass foot-glass">
     <div class="foot">
       <div>
-        <a href="#top" class="brand" style="margin-bottom:14px"><img src="assets/logo.webp" alt=""><span style="color:#fff">Trash<b>Pandaz</b></span></a>
+        <a href="#top" class="foot-logo"><img src="assets/logo.webp" alt="TrashPandaz.com"></a>
         <p>Locally owned roll-off dumpster rentals in Grantsville, Utah.</p>
       </div>
       <div><h4>Explore</h4><a href="#sizes">Sizes &amp; Pricing</a><a href="#how">How It Works</a><a href="#area">Service Area</a><a href="#faq">FAQ</a></div>
