@@ -19,3 +19,6 @@ Everything the business may change is in the `CONFIG` block near the bottom of `
 2. Set `heroBackground: 'assets/bg/hero.mp4'` (top section) or `background:` (whole page).
 
 MP4/WebM is recommended over GIF: same look at a fraction of the file size. Keep files under ~5 MB.
+
+## Animations
+Powered by [anime.js](https://animejs.com) v4.5.0, loaded from esm.sh in the module at the bottom of `index.html`. If it can't load, the page falls back to simple CSS fades. Animations are skipped for visitors who have "reduce motion" turned on.

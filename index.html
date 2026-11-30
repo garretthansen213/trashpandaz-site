@@ -306,6 +306,9 @@ footer{margin-top:96px;padding:0 16px 24px}
   body{padding-bottom:84px}
   .toast{bottom:96px}
 }
+
+.anime .reveal{transition:none}
+.w{display:inline-block;will-change:transform}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -867,10 +870,157 @@ document.addEventListener('pointermove', e => {
   const r = g.getBoundingClientRect();
   g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
 });
-const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
-$$('.reveal').forEach(el => io.observe(el));
+// Scroll reveals: anime.js (module below) takes over when it loads; plain CSS fade is the fallback.
+window.startCssReveal = () => {
+  if(window.__revealStarted) return; window.__revealStarted = 'css';
+  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.1});
+  $$('.reveal').forEach(el => io.observe(el));
+};
+setTimeout(() => { if(!window.__anime) startCssReveal(); }, 1500);
 
 drawQuote(); drawSummary();
 </script>
+<!-- ===================== ANIMATIONS (anime.js) ===================== -->
+<style>.hero-grid{perspective:1400px}.cursor-glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.22),transparent 62%);pointer-events:none;opacity:0;z-index:-1}</style>
+<script type="module">
+import { animate, stagger, createDrawable, createAnimatable, utils } from 'https://esm.sh/animejs@4.5.0';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const hide = els => els.forEach(e => e.style.opacity = 0);
+const list = t => typeof t === 'string' ? $$(t) : [...t];
+function enter(targets, params){
+  const els = list(targets); if(!els.length) return; hide(els);
+  return animate(els, { opacity:{from:0, to:1}, translateY:{from:30, to:0}, duration:900, ease:'outExpo', ...params });
+}
+function split(el){
+  const out = [];
+  [...el.childNodes].forEach(n => {
+    if(n.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if(!p) return;
+        if(/^\s+$/.test(p)) return frag.append(p);
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = p; frag.append(s); out.push(s);
+      });
+      n.replaceWith(frag);
+    } else if(n.nodeType === 1 && n.tagName !== 'BR'){ n.classList.add('w'); out.push(n); }
+  });
+  return out;
+}
+
+if(!reduce && !window.__revealStarted){
+  window.__anime = true; window.__revealStarted = 'anime';
+  document.documentElement.classList.add('anime');
+
+  /* ---- hero intro ---- */
+  $$('.hero .reveal').forEach(e => e.classList.add('in'));
+  enter('.nav', { translateY:{from:-30, to:0}, duration:1000 });
+  animate('.brand img', { rotate:{from:-200, to:0}, scale:{from:.4, to:1}, duration:1300, ease:'outBack' });
+  enter('.hero .eyebrow', { delay:100 });
+  enter(split($('.hero h1')), { translateY:{from:60, to:0}, rotate:{from:8, to:0}, duration:1200, delay:stagger(70, {start:180}) });
+  enter('.hero .lead, .hero-ctas > *, .trust > div', { delay:stagger(80, {start:650}) });
+  enter('#quote', { translateY:{from:60, to:0}, scale:{from:.92, to:1}, duration:1400, delay:400 });
+  enter('#quote .seg button', { translateY:{from:14, to:0}, delay:stagger(60, {start:900}), duration:700 });
+
+  /* ---- scroll reveals (batched + staggered) ---- */
+  const queue = []; let raf;
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if(en.isIntersecting){ io.unobserve(en.target); queue.push(en.target); } });
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(flush);
+  }, { threshold:.1 });
+  $$('.reveal').forEach(el => { if(!el.closest('.hero')) io.observe(el); });
+
+  function flush(){
+    const batch = queue.splice(0); if(!batch.length) return;
+    batch.forEach(el => el.classList.add('in'));
+    enter(batch, { translateY:{from:50, to:0}, duration:1100, delay:stagger(90) });
+    batch.forEach((el, i) => extras(el, i * 90));
+  }
+
+  function extras(el, d){
+    if(el.classList.contains('size')){
+      animate(el.querySelector('svg'), { translateY:{from:-70, to:0}, duration:1000, delay:d + 250, ease:'outBounce' });
+    }
+    if(el.classList.contains('step')){
+      animate(el.querySelector('.n'), { scale:{from:0, to:1}, rotate:{from:-180, to:0}, duration:900, delay:d + 300, ease:'outBack' });
+    }
+    if(el.classList.contains('stats')){
+      $$('.stat b', el).forEach((b, i) => {
+        const m = b.textContent.match(/^(\d+)(.*)$/); if(!m) return;
+        const obj = { v:0 }, suffix = m[2];
+        animate(obj, { v:+m[1], duration:1800, delay:200 + i * 120, ease:'outExpo', onUpdate:() => b.textContent = Math.round(obj.v) + suffix });
+      });
+    }
+    if(el.querySelector('.ic svg')){
+      try{ animate(createDrawable($$('.ic svg *', el)), { draw:['0 0', '0 1'], duration:1400, delay:d + 300, ease:'inOutQuad' }); }catch(e){}
+    }
+    if(el.classList.contains('finder')){
+      enter($$('.chip', el), { translateY:{from:16, to:0}, delay:stagger(40, {start:d + 300}), duration:700 });
+    }
+  }
+
+  /* ---- interactions ---- */
+  const pop = t => animate(t, { scale:[{to:1.14, duration:120, ease:'outQuad'}, {to:1, duration:600, ease:'outElastic(1, .5)'}] });
+  $('#quote').addEventListener('click', e => { const b = e.target.closest('#qSize button'); if(b){ pop(b); pop('#qAmt'); } });
+  $$('#qTown, #qDays').forEach(s => s.addEventListener('change', () => pop('#qAmt')));
+  $('#bookForm').addEventListener('change', e => { if(e.target.name === 'size') pop(e.target.nextElementSibling); });
+
+  const logo = $('.quote-head img');
+  logo.addEventListener('mouseenter', () => animate(logo, { rotate:[{to:-14}, {to:10}, {to:-6}, {to:0}], duration:700, ease:'inOutSine' }));
+
+  $('#ynTabs').addEventListener('click', e => {
+    if(!e.target.closest('button')) return;
+    const vis = $$('.items:not([hidden]) .item');
+    enter(vis, { translateY:{from:20, to:0}, scale:{from:.85, to:1}, duration:700, delay:stagger(45), ease:'outBack' });
+  });
+
+  $$('#next, #back').forEach(b => b.addEventListener('click', () => {
+    requestAnimationFrame(() => {
+      const dir = b.id === 'next' ? 40 : -40;
+      enter($$('.pane.on h3, .pane.on .field'), { translateY:{from:0, to:0}, translateX:{from:dir, to:0}, duration:700, delay:stagger(55) });
+    });
+  }));
+
+  new MutationObserver(() => {
+    const s = $('#success'); if(s.style.display === 'block') enter($$('#success > *'), { delay:stagger(120), duration:900, ease:'outBack' });
+  }).observe($('#success'), { attributes:true, attributeFilter:['style'] });
+
+  /* ---- mouse-follow (createAnimatable) ---- */
+  const fine = matchMedia('(pointer: fine)').matches;
+  if(fine){
+    // glow that trails the cursor across the hero
+    const hero = $('.hero'), glow = document.createElement('div');
+    glow.className = 'cursor-glow'; hero.prepend(glow);
+    const glowA = createAnimatable(glow, { x:900, y:900, opacity:400, ease:'out(3)' });
+    let hb = hero.getBoundingClientRect();
+    const refresh = () => hb = hero.getBoundingClientRect();
+    addEventListener('scroll', refresh, { passive:true }); addEventListener('resize', refresh);
+    hero.addEventListener('pointermove', e => { glowA.x(e.clientX - hb.left); glowA.y(e.clientY - hb.top); glowA.opacity(1); });
+    hero.addEventListener('pointerleave', () => glowA.opacity(0));
+
+    // card tilts toward the cursor
+    const card = $('#quote'), cardA = createAnimatable(card, { rotateX:700, rotateY:700, ease:'out(3)' });
+    window.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(); if(r.bottom < 0) return;
+      const hw = innerWidth / 2, hh = innerHeight / 2;
+      cardA.rotateY(utils.clamp((e.clientX - (r.left + r.width / 2)) / hw, -1, 1) * 8);
+      cardA.rotateX(utils.clamp(-(e.clientY - (r.top + r.height / 2)) / hh, -1, 1) * 6);
+    });
+
+    // magnetic primary buttons
+    document.querySelectorAll('.btn-primary, .bag-btn').forEach(btn => {
+      const a = createAnimatable(btn, { x:400, y:400, ease:'out(3)' });
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        a.x(utils.clamp((e.clientX - r.left - r.width / 2) * .25, -14, 14));
+        a.y(utils.clamp((e.clientY - r.top - r.height / 2) * .35, -8, 8));
+      });
+      btn.addEventListener('pointerleave', () => { a.x(0); a.y(0); });
+    });
+  }
+}
+</script>
 </body>
+
 </html>
