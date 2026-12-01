@@ -338,6 +338,10 @@ header.scrolled .nav{height:58px}
 .nav-slide .links a:not(.btn):hover,.nav-slide .links a.active{color:var(--orange)}
 @media (max-width:720px){.nav{border-radius:16px;height:62px}header.scrolled .nav{height:58px}.links{border-radius:16px}.nav::after{left:16px;right:16px}}
 @media (prefers-reduced-motion:reduce){.nav::after{animation:none}}
+/* ===== Square corners on every button & panel (decorative circles stay round) ===== */
+*:not(img){border-radius:0!important}
+.nav::after,.nav::before{border-radius:0!important}
+#bg .blob,.cursor-glow,.fly,.fam .dot,.trust i,.step .n{border-radius:50%!important}
 </style>
 </head>
 <body>
