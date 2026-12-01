@@ -5,72 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trash Pandaz | Dumpster Rentals in Grantsville, UT</title>
 <meta name="description" content="Roll-off dumpster rentals in Grantsville, Tooele County and the west Salt Lake Valley. Instant estimates, fast delivery, easy online booking.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://trashpandaz.com/">
+<link rel="apple-touch-icon" href="/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trash Pandaz">
+<meta property="og:title" content="Trash Pandaz">
+<meta property="og:description" content="Roll-off dumpster rentals in Grantsville, Tooele County and the west Salt Lake Valley. Instant estimates, fast delivery, easy online booking.">
+<meta property="og:url" content="https://trashpandaz.com/">
+<meta property="og:image" content="https://trashpandaz.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trashpandaz.com/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Trash Pandaz","url":"https://trashpandaz.com/","logo":"https://trashpandaz.com/assets/logo.webp","image":"https://trashpandaz.com/assets/og-image.png","description":"Roll-off dumpster rentals in Grantsville, Tooele County and the west Salt Lake Valley. Instant estimates, fast delivery, easy online booking.","address":{"@type":"PostalAddress","addressLocality":"Grantsville","addressRegion":"UT","postalCode":"84029","addressCountry":"US"},"areaServed":["Grantsville","Tooele","Stansbury Park","Erda","Lake Point","Stockton","Magna","West Valley","Saratoga Springs"]}</script>
 <link rel="icon" href="assets/logo-icon.webp">
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* =====================================================================
-   TRASH PANDAZ — DESIGN TOKENS
-   Change the brand here; every component below reads from these.
-   ===================================================================== */
-:root{
-  /* ---- Brand palette (6) ---- */
-  --tp-black:  #0B0B0B;  /* Bandit Black — raccoon mask, page background */
-  --tp-asphalt:#1C1C1C;  /* Asphalt — panels and surfaces */
-  --tp-steel:  #7A7A7A;  /* Steel Gray — raccoon fur, quiet text */
-  --tp-white:  #FFFFFF;  /* Bandit White — primary text */
-  --tp-orange: #F5A623;  /* Hazard Orange — primary brand / actions */
-  --tp-flame:  #FF7A18;  /* Flame — secondary accent, glows */
-
-  /* ---- Utility (not brand) ---- */
-  --ok:#5FD068; --bad:#FF5A5A;
-
-  /* ---- Semantic roles (built from the palette) ---- */
-  --bg:var(--tp-black);
-  --text:var(--tp-white);
-  --text-muted:color-mix(in srgb, var(--tp-white) 72%, var(--tp-steel));
-  --text-subtle:var(--tp-steel);
-  --accent:var(--tp-orange);
-  --accent-hover:color-mix(in srgb, var(--tp-orange) 78%, var(--tp-white));
-  --on-accent:var(--tp-black);
-  --surface:color-mix(in srgb, var(--tp-asphalt) 55%, transparent);
-  --surface-strong:color-mix(in srgb, var(--tp-asphalt) 88%, transparent);
-  --surface-sunken:color-mix(in srgb, var(--tp-black) 50%, transparent);
-  --line:color-mix(in srgb, var(--tp-white) 14%, transparent);
-  --line-strong:color-mix(in srgb, var(--tp-white) 26%, transparent);
-  --accent-wash:color-mix(in srgb, var(--tp-orange) 12%, transparent);
-  --accent-line:color-mix(in srgb, var(--tp-orange) 45%, transparent);
-  --hazard:repeating-linear-gradient(-45deg, var(--tp-orange) 0 8px, var(--tp-black) 8px 16px); /* brand texture */
-
-  /* ---- Typography: heading / body pairing ---- */
-  --font-heading:"Lilita One", Impact, sans-serif;
-  --font-body:Inter, system-ui, sans-serif;
-  --fs-xs:.78rem; --fs-sm:.9rem; --fs-base:1rem; --fs-lg:1.15rem;
-  --fs-xl:1.5rem; --fs-2xl:2.2rem;
-  --fs-3xl:clamp(2.1rem, 4.8vw, 3.3rem);
-  --fs-display:clamp(2.8rem, 6.6vw, 5.3rem);
-  --fw-regular:400; --fw-semibold:600; --fw-bold:800;
-  --lh-tight:1.04; --lh-body:1.55;
-  --tracking-caps:.09em;
-
-  /* ---- Spacing scale ---- */
-  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px; --space-5:24px;
-  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
-
-  /* ---- Shape ---- */
-  --radius:0;          /* all buttons & panels (square brand look) */
-  --radius-round:50%;  /* decorative glows only */
-  --border:1.5px;
-
-  /* ---- Effects ---- */
-  --blur:blur(20px) saturate(160%);
-  --shadow:0 20px 50px color-mix(in srgb, var(--tp-black) 60%, transparent);
-  --glow:0 10px 30px color-mix(in srgb, var(--tp-orange) 35%, transparent);
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --container:1200px;
-}
+/* Design tokens live in assets/tokens.css */
 
 /* ---------- BASE ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -743,6 +698,13 @@ const CONFIG = {
   // Booking requests: paste a Formspree (or similar) URL to get them by email.
   // Leave '' and the form opens the customer's email app instead.
   formEndpoint: '',
+  // Analytics: turn on whichever tool you use (any combination, or none).
+  analytics: {
+    vercel: false,          // true after enabling Web Analytics in the Vercel dashboard
+    plausibleDomain: '',    // e.g. 'trashpandaz.com' if you use Plausible
+    ga4: '',                // e.g. 'G-XXXXXXXXXX' for Google Analytics 4
+    debug: false,           // true = log every tracked event to the browser console
+  },
 
   // SAMPLE pricing. Replace with real numbers.
   sizes: [
@@ -759,6 +721,28 @@ const CONFIG = {
   ],
 };
 
+/* ---------- analytics hooks ----------
+   track('event_name', {details}) sends the event to every tool switched on in
+   CONFIG.analytics, always pushes it to window.dataLayer (Google Tag Manager-ready)
+   and fires a 'site:track' browser event so any other tool can listen in. */
+(function setupAnalytics(){
+  const A = CONFIG.analytics || {};
+  const load = (src, attrs = {}) => { const s = document.createElement('script'); s.defer = true; s.src = src; Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v)); document.head.append(s); };
+  if(A.vercel){ window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); }; load('/_vercel/insights/script.js'); }
+  if(A.plausibleDomain){ window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); }; load('https://plausible.io/js/script.js', { 'data-domain': A.plausibleDomain }); }
+  if(A.ga4){ window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', A.ga4); load('https://www.googletagmanager.com/gtag/js?id=' + A.ga4); }
+})();
+function track(name, props = {}){
+  try{
+    (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
+    if(window.va) window.va('event', { name, data: props });
+    if(window.plausible) window.plausible(name, { props });
+    if(window.gtag) window.gtag('event', name, props);
+    document.dispatchEvent(new CustomEvent('site:track', { detail: { name, props } }));
+    if(CONFIG.analytics && CONFIG.analytics.debug) console.info('[track]', name, props);
+  }catch(e){}
+}
+
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => '$' + Math.round(n).toLocaleString();
@@ -768,6 +752,11 @@ $$('[data-email]').forEach(e => e.textContent = CONFIG.email);
 $$('[data-tel]').forEach(e => e.href = telHref);
 $$('[data-mail]').forEach(e => e.href = 'mailto:' + CONFIG.email);
 $('#yr').textContent = new Date().getFullYear();
+document.addEventListener('click', e => {
+  const tel = e.target.closest('[data-tel]'); if(tel) track('phone_click', { where: (tel.closest('[id]') || {}).id || 'page' });
+  if(e.target.closest('[data-mail]')) track('email_click');
+  const cta = e.target.closest('a[href="#book"]'); if(cta) track('book_cta_click', { label: cta.textContent.trim() });
+});
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); }
 
 /* ---------- background media (GIF / video) ---------- */
@@ -846,6 +835,7 @@ function animateNum(el, to){
 $('#qSize').onclick = e => { const b = e.target.closest('button'); if(b){ qYd = +b.dataset.yd; drawQuote(); } };
 $('#qTown').onchange = $('#qDays').onchange = drawQuote;
 $('#qBook').onclick = () => {
+  track('estimate_book_click', { size: qYd, town: $('#qTown').value, days: +$('#qDays').value, total: $('#qAmt').textContent });
   pickSize(qYd); $('#town').value = $('#qTown').value;
   const d = new Date(); d.setDate(d.getDate() + 1);
   if(!drop.value){ drop.value = iso(d); }
@@ -867,6 +857,7 @@ function runFinder(){
   $('#fSize').textContent = `${s.yd} Yard Dumpster`;
   $('#fWhy').textContent = `${s.loads} · from ${money(s.price)}`;
   $('#fBook').dataset.pick = s.yd;
+  track('size_finder_result', { size: s.yd });
   const r = $('#fResult'); r.classList.remove('show'); void r.offsetWidth; r.classList.add('show');
 }
 
@@ -916,9 +907,10 @@ function validate(n){
 $('#back').onclick = () => showStep(step - 1);
 $('#next').onclick = async () => {
   if(!validate(step)) return;
-  if(step < panes.length - 1) return showStep(step + 1);
+  if(step < panes.length - 1){ track('booking_step_complete', { step: step + 1 }); return showStep(step + 1); }
   const data = Object.fromEntries(new FormData(form));
   data.estimate = $('#sAmt').textContent;
+  track('booking_submitted', { size: data.size, city: data.city, project: data.project, estimate: data.estimate });
   $('#next').disabled = true;
   if(CONFIG.formEndpoint){
     try{ await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify(data)}); }catch(e){}

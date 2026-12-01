@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found | Trash Pandaz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="/assets/logo-icon.webp">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;align-items:center;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:var(--lh-body);overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;width:620px;height:620px;top:-160px;right:-140px;border-radius:var(--radius-round);background:var(--tp-orange);filter:blur(110px);opacity:.4;z-index:-1}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:10px;background:var(--hazard)}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--container);margin:0 auto;padding:var(--space-8) var(--space-5)}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--space-7);align-items:center;padding:var(--space-7);background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:var(--border) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hazard)}
+.code{font-family:var(--font-heading);font-size:clamp(5rem,16vw,9rem);line-height:.9;color:var(--accent)}
+h1{font-family:var(--font-heading);font-weight:var(--fw-regular);font-size:var(--fs-3xl);line-height:var(--lh-tight);margin:var(--space-3) 0}
+p{color:var(--text-muted);max-width:460px}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-4) var(--space-5);font-weight:var(--fw-bold);border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .2s,transform .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:var(--glow)}
+.links{margin-top:var(--space-6);padding-top:var(--space-5);border-top:var(--border) solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-5);font-size:var(--fs-sm);color:var(--text-muted)}
+.links a:hover{color:var(--accent)}
+.mascot{width:100%;max-width:340px;justify-self:end;filter:drop-shadow(var(--shadow));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@media (max-width:760px){.panel{grid-template-columns:1fr;padding:var(--space-6) var(--space-5)}.mascot{max-width:200px;justify-self:start;order:-1}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="panel">
+      <div>
+        <div class="code">404</div>
+        <h1>This page got hauled away.</h1>
+        <p>Our raccoons looked everywhere, but this page isn’t here. It may have moved, or the link might be mistyped.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Back to Home →</a>
+          <a class="btn" href="/#book">Book a Dumpster</a>
+        </div>
+        <nav class="links" aria-label="Popular pages">
+          <a href="/#sizes">Sizes &amp; Pricing</a>
+          <a href="/#how">How It Works</a>
+          <a href="/#area">Service Area</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+      </div>
+      <img class="mascot" src="/assets/logo.webp" alt="Trash Pandaz raccoon mascot">
+    </div>
+  </main>
+</body>
+</html>
